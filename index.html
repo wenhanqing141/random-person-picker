@@ -422,6 +422,7 @@
     }
     .card-flipper.is-flipped { transform: rotateY(180deg); }
     .card-face {
+      --card-shadow: inset 0 -2px 7px #9a8aea36, 0 0 0 1px #a39ce36b, 0 10px 22px #4a448635;
       position: absolute;
       inset: 0;
       display: flex;
@@ -429,13 +430,14 @@
       align-items: center;
       justify-content: center;
       gap: 9px;
-      border: 1.5px solid #fffffff0;
       border-radius: 19px;
       -webkit-backface-visibility: hidden;
       backface-visibility: hidden;
-      box-shadow: inset 0 1px 0 #fff, inset 0 -2px 7px #9a8aea36, 0 0 0 1px #a39ce36b, 0 10px 22px #4a448635;
+      box-shadow: var(--card-shadow);
     }
     .card-back {
+      border: 1.5px solid #fffffff0;
+      box-shadow: inset 0 1px 0 #fff, var(--card-shadow);
       background:
         radial-gradient(ellipse at 50% 48%, #97b4fad6 0%, #bfd4ffb3 35%, transparent 70%),
         radial-gradient(ellipse at 13% 18%, #eef8ffde 0%, transparent 52%),
@@ -494,10 +496,10 @@
     .card-front {
       padding: 16px;
       background:
-        radial-gradient(ellipse 62% 46% at 23% 15%,
-          #ffffffe2 0, #ffffffc3 20%, #ffffff8c 39%, #ffffff50 60%, #ffffff23 81%, #fff0 100%),
+        radial-gradient(ellipse 88% 65% at 19% 12%,
+          #ffffffce 0, #ffffffae 18%, #ffffff80 39%, #ffffff4b 60%, #ffffff20 81%, #fff0 100%),
         repeating-radial-gradient(ellipse at 100% 102%,
-          #fff0 0 14.6px, #ffffff43 15.1px 15.9px, #fff0 16.4px 29px),
+          #fff0 0 14.6px, #ffffff33 15.1px 15.9px, #fff0 16.4px 29px),
         radial-gradient(ellipse 69% 50% at 14% 57%, var(--card-accent-tint) 0,
           var(--card-accent-fade) 46%, transparent 100%),
         radial-gradient(ellipse 84% 61% at 95% 31%, var(--card-upper-tint) 0, transparent 100%),
