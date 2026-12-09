@@ -397,8 +397,6 @@
       --card-upper-tint: #2895ff7a;
       --card-accent-tint: #58ffeb36;
       --card-accent-fade: #85f2f122;
-      --card-ink: #4f53c2;
-      --card-star: #246bd7;
       width: var(--card-width);
       aspect-ratio: 19 / 26;
       perspective: 900px;
@@ -411,8 +409,6 @@
       --card-upper-tint: #9a92ff98;
       --card-accent-tint: #ffc1e57c;
       --card-accent-fade: #efc2f045;
-      --card-ink: #6850b6;
-      --card-star: #a347bd;
     }
     .card-flipper {
       position: relative;
@@ -494,6 +490,7 @@
       transform: rotate(-25deg) scaleY(.87);
     }
     .card-front {
+      gap: 4px;
       padding: 16px;
       background:
         radial-gradient(ellipse 88% 65% at 19% 12%,
@@ -512,26 +509,29 @@
       backdrop-filter: blur(16px) saturate(128%);
     }
     .card-front::before { border-color: #ffffffab; }
-    .card-emblem {
-      position: absolute;
-      left: 50%;
-      top: 13.5%;
+    .card-avatar {
+      z-index: 1;
       display: grid;
-      width: 24px;
-      height: 24px;
-      place-items: center;
-      border: 1px solid #ffffffed;
-      border-radius: 50%;
-      background: linear-gradient(150deg, #f9fcffba, #b8b5fc6b);
-      box-shadow: 0 2px 8px #675dbd26;
-      transform: translateX(-50%);
-    }
-    .card-emblem::before {
-      content: "";
-      width: 16px;
+      flex: none;
+      width: 80%;
       aspect-ratio: 1;
-      background: var(--card-star);
-      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+      place-items: center;
+    }
+    .card-avatar canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .card-avatar span {
+      display: grid;
+      width: 75%;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--ink);
+      font-size: clamp(16px, 4vw, 26px);
+      font-weight: 700;
     }
     .card-glint {
       position: absolute;
@@ -553,15 +553,8 @@
       text-align: center;
       overflow-wrap: anywhere;
     }
-    .long-name .card-front { padding-top: 48px; }
+    .long-name .card-avatar { width: 66%; }
     .long-name .card-name { font-size: 18px; }
-    .name-accent {
-      z-index: 1;
-      width: 22px;
-      height: 2px;
-      border-radius: 2px;
-      background: linear-gradient(90deg, #8eb3ed, var(--card-ink));
-    }
     .card-detail {
       z-index: 1;
       max-width: 100%;
@@ -692,10 +685,7 @@
       .result-cards[data-count="5"] .card-row:last-child > .person-card:last-child { grid-column: 1 / -1; justify-self: center; }
       .card-name { font-size: clamp(20px, 6vw, 27px); }
       .card-front { padding: 11px; }
-      .long-name .card-front { padding-top: 39px; }
       .long-name .card-name { font-size: clamp(14px, 4.15vw, 18px); }
-      .card-emblem { top: 12%; width: 20px; height: 20px; }
-      .card-emblem::before { width: 14px; }
       .controls { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px 14px; }
       .count-control { justify-content: space-between; justify-self: stretch; }
       .stepper { grid-template-columns: 42px minmax(46px, auto) 42px; }
@@ -785,10 +775,9 @@
         <div class="card-face card-back"><div class="card-orbit"></div></div>
         <div class="card-face card-front">
           <span class="card-glint"></span>
-          <span class="card-emblem"></span>
+          <div class="card-avatar" aria-hidden="true"></div>
           <p class="card-name"></p>
           <p class="card-detail" hidden></p>
-          <span class="name-accent"></span>
         </div>
       </div>
     </div>
@@ -921,6 +910,7 @@
     const spriteFont = `700 ${spriteFontSize}px ${orbitFont}`;
     const nameLabels = new Map();
     const avatars = new Map();
+    const cardAvatarPainters = new Map();
     const demoAvatarSheets = JSON.parse(byId("demo-avatar-sheets").textContent);
 
     function createTexture(width, height) {
@@ -1051,9 +1041,18 @@
       return { avatar, smallAvatar };
     }
 
+    function paintCardAvatar(personId, avatar) {
+      const painter = cardAvatarPainters.get(personId);
+      if (!painter) return;
+      const { width, height } = painter.canvas;
+      painter.clearRect(0, 0, width, height);
+      painter.drawImage(avatar, 0, 0, width, height);
+    }
+
     function setPortrait(person, art, photo, source) {
       Object.assign(art, createAvatarTextures(person, photo, source));
       art.hasPortrait = true;
+      paintCardAvatar(person.id, art.avatar);
     }
 
     function applyDemoPortrait(person, art, sheet) {
@@ -1535,6 +1534,7 @@
     function clearResults() {
       resultDisplay.hidden = true;
       resultDisplay.setAttribute("aria-hidden", "true");
+      cardAvatarPainters.clear();
       resultCards.replaceChildren();
       revealParticles.replaceChildren();
       orbitField.classList.remove("is-concealed", "is-active", "is-settled");
@@ -1580,6 +1580,23 @@
       }
     }
 
+    function addCardAvatar(container, person) {
+      if (orbitContext) {
+        const { avatar } = getPersonArt(person);
+        const canvas = createTexture(avatar.width, avatar.height);
+        const painter = canvas.getContext("2d");
+        if (painter) {
+          cardAvatarPainters.set(person.id, painter);
+          paintCardAvatar(person.id, avatar);
+          container.append(canvas);
+          return;
+        }
+      }
+      const initial = document.createElement("span");
+      initial.textContent = Array.from(person.name)[0];
+      container.append(initial);
+    }
+
     function createCards(people) {
       const firstRowCount = people.length < 4 ? people.length : 2;
       const rows = [people.slice(0, firstRowCount), people.slice(firstRowCount)].filter((row) => row.length > 0);
@@ -1590,6 +1607,7 @@
         row.className = "card-row";
         for (const person of rowPeople) {
           const card = cardTemplate.content.firstElementChild.cloneNode(true);
+          addCardAvatar(card.querySelector(".card-avatar"), person);
           card.querySelector(".card-name").textContent = person.name;
           card.classList.toggle("long-name", Array.from(person.name).length > 4);
           addDetail(card.querySelector(".card-detail"), person);
