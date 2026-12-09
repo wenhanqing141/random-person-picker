@@ -490,7 +490,7 @@
       transform: rotate(-25deg) scaleY(.87);
     }
     .card-front {
-      gap: 4px;
+      gap: 10px;
       padding: 16px;
       background:
         radial-gradient(ellipse 88% 65% at 19% 12%,
@@ -514,13 +514,14 @@
       display: grid;
       flex: none;
       width: 80%;
-      aspect-ratio: 1;
       place-items: center;
     }
     .card-avatar canvas {
       display: block;
       width: 100%;
       height: auto;
+      /* 收紧贴图上下的透明留白，按圆形头像的可见边界居中。 */
+      margin-block: -10% -13%;
     }
     .card-avatar span {
       display: grid;
@@ -547,14 +548,15 @@
       overflow: auto;
       scrollbar-width: thin;
       color: var(--ink);
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 740;
       line-height: 1.18;
       text-align: center;
       overflow-wrap: anywhere;
     }
+    .long-name .card-front { gap: 8px; }
     .long-name .card-avatar { width: 66%; }
-    .long-name .card-name { font-size: 17px; }
+    .long-name .card-name { line-height: 1.1; }
     .card-detail {
       z-index: 1;
       max-width: 100%;
@@ -683,9 +685,8 @@
       .result-cards[data-count="5"] .card-row { display: contents; }
       .result-cards[data-count="3"] .card-row:last-child > .person-card:last-child,
       .result-cards[data-count="5"] .card-row:last-child > .person-card:last-child { grid-column: 1 / -1; justify-self: center; }
-      .card-name { font-size: clamp(19px, 5.6vw, 25px); }
       .card-front { padding: 11px; }
-      .long-name .card-name { font-size: clamp(14px, 3.9vw, 17px); }
+      .long-name .card-avatar { width: 48%; }
       .controls { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px 14px; }
       .count-control { justify-content: space-between; justify-self: stretch; }
       .stepper { grid-template-columns: 42px minmax(46px, auto) 42px; }
