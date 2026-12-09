@@ -286,9 +286,9 @@
     .sphere-refraction::before {
       --edge-mask: radial-gradient(circle closest-side, #0000 66%, #0001 73%, #0003 80%,
         #0006 87%, #0009 92%, #0008 95%, #0004 98%, #0000 100%);
-      background: conic-gradient(from -32deg, #dcd5ffe8 0deg, #e0d8ffb8 26deg,
-        #ebe3ff62 42deg, #ebe3ff00 69deg 225deg, #cbeeff52 247deg, #b2d6ffc4 279deg,
-        #c4d6fff0 307deg, #d2d0ffe9 334deg, #dcd5ffe8 360deg);
+      background: conic-gradient(from -32deg, #f8feffeb 0deg, #f4fcffba 24deg,
+        #effcff5c 40deg, #fff0 67deg 225deg, #e7f8ff52 247deg, #e6fbffc4 279deg,
+        #f4fdfff6 305deg, #f8feffeb 360deg);
       opacity: 0;
     }
     .sphere-refraction::after {
@@ -317,16 +317,15 @@
     }
     .orb-field.is-active .sphere-ring { opacity: 1; transform: scale(1); }
     .sphere-sweep {
-      --sweep-mask: radial-gradient(circle closest-side, #0000 74%, #0001 79%, #0004 85%,
-        #000a 91%, #000e 94%, #0009 97%, #0000 100%);
+      --sweep-mask: radial-gradient(circle closest-side, #0000 80%, #0005 83%, #000 89% 94%, #0006 97%, #0000 100%);
       inset: 1%;
-      background: conic-gradient(from -79deg,
-        #7cb9ff00 0 67deg, #7cb9ff36 84deg, #609effae 103deg, #5798ffe0 121deg,
-        #747bf7e8 143deg, #9a76f3e8 164deg, #b193f6ae 185deg, #bba4f651 203deg,
-        #bba4f600 225deg 360deg);
+      background: conic-gradient(from -21deg,
+        #fff0 0 71deg, #c1b3f000 93deg, #c1b3f090 114deg,
+        #d3c8f5ca 138deg, #f1edff 154deg, #fff 172deg,
+        #fff4dbf5 182deg, #e8d9f6a6 193deg, #fff0 209deg 360deg);
       -webkit-mask-image: var(--sweep-mask);
       mask-image: var(--sweep-mask);
-      opacity: .90;
+      opacity: .47;
       transition: opacity 280ms ease-out;
       will-change: transform;
     }
